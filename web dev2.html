@@ -1,0 +1,256 @@
+<!-- File: enhanced-form.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Enhanced Form — Accessible HTML5 Example</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Semantic, accessible HTML5 page with lists, tables, media, and a fully validated form." />
+  <style>
+    :root { --max: 980px; --accent:#0b6efd; --muted:#6b7280; --card:#ffffff; --bg:#f7f9fc; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial; background: var(--bg); color:#111827; }
+    .container { max-width: var(--max); margin: 2rem auto; padding: 1rem; }
+    header, main, footer, section { background: var(--card); border:1px solid #e5e7eb; border-radius: 12px; padding: 1rem 1.25rem; }
+    header { margin-bottom: 1rem; }
+    h1 { margin:.2rem 0 0.5rem; font-size:1.6rem }
+    h2 { margin:0.3rem 0 0.5rem; font-size:1.25rem }
+    p.muted, caption, .hint { color: var(--muted); font-size: .92rem }
+    .grid-2 { display:grid; gap: 1rem; grid-template-columns: 1fr 1fr; }
+    @media (max-width:800px){ .grid-2 { grid-template-columns: 1fr; } }
+    .card { margin-top: 1rem; }
+    label { display:block; font-weight:600; margin:.35rem 0 .25rem; }
+    input, select, textarea { width:100%; padding:.65rem .7rem; border:1px solid #d1d5db; border-radius:10px; font-size: .95rem; }
+    input[readonly] { background:#f3f4f6; color:#4b5563 }
+    fieldset { border:1px solid #e5e7eb; border-radius:10px; padding: .8rem 1rem; margin: .9rem 0; }
+    legend { padding: 0 .4rem; font-weight:700 }
+    table { width:100%; border-collapse: collapse; margin-top:.5rem; }
+    th, td { padding:.55rem .6rem; border:1px solid #e5e7eb; text-align:left; }
+    th { background:#f3f6ff; }
+    figure { margin: .5rem 0 0; }
+    img, video { width:100%; border-radius:10px; display:block; }
+    .actions { display:flex; gap:.6rem; margin-top:.8rem }
+    button { background: var(--accent); color:#fff; border:none; padding:.6rem .9rem; border-radius:10px; cursor:pointer; }
+    button.secondary { background:#eef2ff; color:#1d4ed8; }
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <header>
+      <h1>Project Intake & Screening</h1>
+      <p class="muted">This page demonstrates semantic structure, lists, tables, media, and a complete HTML5 form with accessible labels and validation.</p>
+    </header>
+
+    <main>
+      <!-- Content with lists, table, and media -->
+      <section class="card" aria-labelledby="overview">
+        <h2 id="overview">Overview</h2>
+        <div class="grid-2">
+          <div>
+            <h3>What’s on this page</h3>
+            <ul>
+              <li>Clear sections using semantic tags</li>
+              <li>Accessible labels and hints</li>
+              <li>HTML5 validation on common inputs</li>
+            </ul>
+            <h3>Steps to submit</h3>
+            <ol>
+              <li>Fill personal & contact information</li>
+              <li>Provide project details and preferences</li>
+              <li>Answer quick safety questions</li>
+              <li>Submit and review confirmation</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Reference Pricing (Example)</h3>
+            <table aria-describedby="t-note">
+              <caption id="t-note" class="muted">Illustrative items and prices</caption>
+              <thead><tr><th>Item</th><th>Unit</th><th>Price (₦)</th></tr></thead>
+              <tbody>
+                <tr><td>Marine Board</td><td>5 pcs</td><td>107,500</td></tr>
+                <tr><td>Binding Wire (half)</td><td>1</td><td>12,500</td></tr>
+                <tr><td>H-beam 200×100</td><td>length</td><td>245,000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <figure>
+          <img src="https://via.placeholder.com/960x420.png?text=Project+Preview" alt="Illustrative project preview image." />
+          <figcaption class="muted">Figure 1: Example preview image (replace with your own).</figcaption>
+        </figure>
+
+        <div class="card">
+          <video controls aria-label="Short demo video">
+            <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          <p class="muted">Short demo clip with native controls for accessibility.</p>
+        </div>
+      </section>
+
+      <!-- Complete HTML5 Form -->
+      <section class="card" aria-labelledby="form">
+        <h2 id="form">Application Form</h2>
+        <form id="appForm" action="#" method="post" enctype="multipart/form-data" autocomplete="on" aria-describedby="f-desc">
+          <p id="f-desc" class="muted">Required fields are marked with <abbr title="required">*</abbr>. Built-in validation will guide you.</p>
+
+          <fieldset>
+            <legend>Personal Information</legend>
+            <div class="grid-2" role="group" aria-label="Basic details">
+              <div>
+                <label for="fullname">Full name <abbr title="required">*</abbr></label>
+                <input id="fullname" name="fullname" type="text" placeholder="Jane Doe" required minlength="3" autocomplete="name" />
+                <div class="hint">At least 3 characters.</div>
+              </div>
+              <div>
+                <label for="email">Email <abbr title="required">*</abbr></label>
+                <input id="email" name="email" type="email" placeholder="you@example.com" required autocomplete="email" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label for="phone">Phone <abbr title="required">*</abbr></label>
+                <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="+2348012345678"
+                       pattern="^\+?\d{7,15}$" required autocomplete="tel" />
+                <div class="hint">Digits only, optional leading +, 7–15 digits.</div>
+              </div>
+              <div>
+                <label for="age">Age <abbr title="required">*</abbr></label>
+                <input id="age" name="age" type="number" min="16" max="120" step="1" placeholder="e.g. 28" required autocomplete="bday" />
+              </div>
+            </div>
+
+            <div>
+              <label for="sex">Sex</label>
+              <select id="sex" name="sex" autocomplete="sex">
+                <option value="">Prefer not to say</option>
+                <option>Female</option><option>Male</option><option>Other</option>
+              </select>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Project Details</legend>
+            <div class="grid-2">
+              <div>
+                <label for="ptype">Project type <abbr title="required">*</abbr></label>
+                <select id="ptype" name="project_type" required>
+                  <option value="">Select a type</option>
+                  <option value="construction">Construction</option>
+                  <option value="software">Software</option>
+                  <option value="research">Research</option>
+                </select>
+              </div>
+              <div>
+                <label for="priority">Priority</label>
+                <input id="priority" name="priority" type="range" min="1" max="5" step="1" value="3" />
+                <div class="hint">1 (low) – 5 (high). Current: <output id="priorityOut">3</output></div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label for="start">Preferred start date</label>
+                <input id="start" name="start_date" type="date" />
+              </div>
+              <div>
+                <label for="budget">Approx. budget (₦)</label>
+                <input id="budget" name="budget" type="number" min="0" step="100" placeholder="e.g. 150000" inputmode="numeric" />
+              </div>
+            </div>
+
+            <div>
+              <label for="desc">Short description</label>
+              <textarea id="desc" name="description" maxlength="500" placeholder="Describe your project in 1–3 sentences"></textarea>
+              <div class="hint">Max 500 characters.</div>
+            </div>
+
+            <div>
+              <label for="file">Attach a file (optional)</label>
+              <input id="file" name="attachment" type="file" accept=".jpg,.jpeg,.png,.pdf" />
+              <div class="hint">Accepted: JPG, PNG, PDF.</div>
+            </div>
+
+            <div>
+              <label for="resources">Needed resources (multi-select)</label>
+              <select id="resources" name="resources" multiple size="4">
+                <option value="tools">Tools & equipment</option>
+                <option value="labor">Skilled labor</option>
+                <option value="materials">Materials only</option>
+                <option value="consult">Consultation</option>
+              </select>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Safety / Consent</legend>
+            <div class="grid-2">
+              <div>
+                <span>Any health constraints?</span>
+                <div role="radiogroup" aria-label="Health constraints">
+                  <label><input type="radio" name="health" value="no" checked> No</label><br />
+                  <label><input type="radio" name="health" value="yes"> Yes</label>
+                </div>
+              </div>
+              <div>
+                <label for="consent">
+                  <input id="consent" type="checkbox" name="consent" required>
+                  I agree to be contacted about this application <abbr title="required">*</abbr>
+                </label>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- readonly + hidden samples -->
+          <div class="grid-2">
+            <div>
+              <label for="formid">Form ID (readonly)</label>
+              <input id="formid" name="form_id" type="text" value="APP-2025-08-001" readonly />
+            </div>
+            <div>
+              <input type="hidden" name="source" value="enhanced-form.html" />
+            </div>
+          </div>
+
+          <div class="actions" role="group" aria-label="Form actions">
+            <button type="submit">Submit</button>
+            <button type="reset" class="secondary">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <footer class="card" aria-labelledby="notes">
+        <h2 id="notes">Notes</h2>
+        <ul>
+          <li>Semantic tags used: <code>header</code>, <code>main</code>, <code>section</code>, <code>footer</code>, <code>form</code>, <code>fieldset</code>, <code>legend</code>, <code>figure</code>, <code>figcaption</code>, <code>table</code>.</li>
+          <li>Validation: <code>required</code>, <code>type</code>, <code>pattern</code>, <code>min</code>/<code>max</code>, <code>maxlength</code>, and <code>autocomplete</code>.</li>
+          <li>Read-only example included via the Form ID field.</li>
+        </ul>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // Live output for range input
+    const range = document.getElementById('priority');
+    const out = document.getElementById('priorityOut');
+    if (range && out) {
+      out.textContent = range.value;
+      range.addEventListener('input', e => out.textContent = e.target.value);
+    }
+
+    // Basic submit behavior (demo only)
+    const form = document.getElementById('appForm');
+    if (form) {
+      form.addEventListener('submit', (ev) => {
+        if (!form.checkValidity()) return; // Let browser show validation
+        ev.preventDefault();
+        alert('Form validated successfully (demo). Replace action="#" with your endpoint to submit.');
+      });
+    }
+  </script>
+</body>
+</html>
+
